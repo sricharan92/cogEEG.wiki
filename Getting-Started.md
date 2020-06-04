@@ -29,7 +29,7 @@ The above two steps are performed by `create_blocks_filter_resample.m`
 
 4. **Epoch the data** : The data is then epoched using `trl` and `ft_redefinetrial` for each mini-block (if a block broken down into many smaller blocks and saved) 
 5. **Append the miniblocks for a block** : This is for experimenters who have run the task with data from 1 session chunked into smaller blocks for any reason. The data is now appended into one whole set of trials
-6. **Finding bad elecs** : `nt_find_bad_channels` used for this 
+6. **Finding bad elecs** : `nt_find_bad_channels` used for this. We apply bad channel rejection on the epoch-concatenated data across all the mini-blocks for a block. Sanchit does this for each mini-block separately.
 7. **Jump artifacts temporarily removed** : This is only for a better ICA processing. Done using `ft_artifact_zvalue`
 8. **Apply ICA** : Apply ICA using `ft_componentanalysis` on the epoched data. It concatenates the epochs internally
 
