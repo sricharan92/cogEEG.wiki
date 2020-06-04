@@ -4,7 +4,7 @@ There are a few toolboxes that are required by this pipeline:
 
 The absolute paths for these need to be set to the variables 'ftPath', 'ntPath'. 
 
-Please set important variables in `preprocessing.m` eg: 'subjects', 'orig_fs', 'resample_fs', 'events_req', 'trial_end', 'bp_freq' ... 
+Please set important variables in `preprocessing.m` eg: 'subjects', 'orig_fs', 'resample_fs', 'events_req', 'bp_freq' ... 
 
 Importantly, please set 'homeDir' as well. This is the directory which should have the raw data in '/Raw/'
 
