@@ -30,16 +30,12 @@ The above two steps are performed by `create_blocks_filter_resample.m`
 4. **Epoch the data** : The data is then epoched using `trl` and `ft_redefinetrial` for each mini-block (if a block broken down into many smaller blocks and saved) 
 5. **Append the miniblocks for a block** : This is for experimenters who have run the task with data from 1 session chunked into smaller blocks for any reason. The data is now appended into one whole set of trials
 6. **Finding bad elecs** : `nt_find_bad_channels` used for this. We apply bad channel rejection on the epoch-concatenated data across all the mini-blocks for a block. Sanchit does this for each mini-block separately.
-7. **Jump artifacts temporarily removed** : This is only for a better ICA processing. Done using `ft_artifact_zvalue`
+7. **Jump artifacts temporarily removed** : This is only for a better ICA processing. Done using `ft_artifact_zvalue`. Presently, `partial` removal is not completely understood. It makes new trials!
 8. **Apply ICA** : Apply ICA using `ft_componentanalysis` on the epoched data. It concatenates the epochs internally
-
-First, each of those `*.mff` files is downsampled and filtered (think if it's a better option to concatenate and filter, or if it doesn't make a difference)
-
-### EGI
-
-* Load the data
-* Divide the data
-
+9. **Visualize and Identify bad ICs** : Visualize, note down and label the bad ICs. This is done in `visualizeICAcomponents`
+10. **Back project after removing bad ICs** : There's an issue here where the ICs are done on lesser/more trials (because of complete/partial artifact rejection). Thus, the backprojection is done right now using the old data with 128 channels, although the IC was run only on the good channels. This reconstructs the channels not used for ICA as well. As of now, these are just interpolated (essentially overwritten) in the next step. 
+11. **Interpolate the bad electrodes** : This interpolation is done using `ft_channelrepair`. Right now we are doing spline interpolation. Can be changed any time. 
+12. **Flagging and visual rejection** : TODO ... Will be done once Gokul gives the function for flagging trials. 
 
 ## Issues
 
