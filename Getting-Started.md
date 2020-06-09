@@ -33,9 +33,10 @@ The above two steps are performed by `create_blocks_filter_resample.m`
 7. **Jump artifacts temporarily removed** : This is only for a better ICA processing. Done using `ft_artifact_zvalue`. Presently, `partial` removal is not completely understood. It makes new trials!
 8. **Apply ICA** : Apply ICA using `ft_componentanalysis` on the epoched data. It concatenates the epochs internally
 9. **Visualize and Identify bad ICs** : Visualize, note down and label the bad ICs. This is done in `visualizeICAcomponents`
-10. **Back project after removing bad ICs** : There's an issue here where the ICs are done on lesser/more trials (because of complete/partial artifact rejection). Thus, the backprojection is done right now using the old data with 128 channels, although the IC was run only on the good channels. This reconstructs the channels not used for ICA as well. As of now, these are just interpolated (essentially overwritten) in the next step. 
+10. **Back project after removing bad ICs** : Use good channel data to get data after removing components. 
 11. **Interpolate the bad electrodes** : This interpolation is done using `ft_channelrepair`. Right now we are doing spline interpolation. Can be changed any time. 
-12. **Flagging and visual rejection** : TODO ... Will be done once Gokul gives the function for flagging trials. 
+12. **Flagging and visual rejection** : Flag trials based on 2 measure -- Peak-to-peak amplitude, step artifact in 250 ms. If any of this is true for ANY electrode in a trial, the trial is flagged
+13. **Visual inspection** : The flagged trials are then inspected using `ft_databrowser` and the trials noted from here will be completely removed. The remaining flagged trials will be partially removed i.e. the bad electrodes will be removed.  
 
 ## Issues
 
