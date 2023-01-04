@@ -43,3 +43,7 @@ The above two steps are performed by `create_blocks_filter_resample.m`
 - After doing the ICA, we have dat and comp which have been concatenated for hte whole block. It's possible that the size of all this exceeds 2 GB and then we might have a problem
 - Handling of 1 event with `cfg.prestim` and `cfg.poststim`
 - What happens when there's no neighbors to interpolate from? What does `ft_channelrepair` do in this case? 
+
+## Notes
+
+- Be wary of the contents of the file `create_blocks_filter_resample.m`. This is where subject-specific handpicking of trials are hardcoded, for instance, in the case of missing triggers/trials
